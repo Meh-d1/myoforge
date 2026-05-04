@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyoForge — Plan Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/js-ui.css" />
+</head>
+
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-logo">
+        <h2>Myo<span class="accent">Forge</span></h2>
+        <span class="sidebar-role">Admin Panel</span>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="admin-dashboard.html" class="sidebar-link"><span class="sidebar-icon">📊</span><span>Dashboard</span></a></li>
+          <li><a href="admin-dashboard.html#members" class="sidebar-link"><span class="sidebar-icon">👥</span><span>Members</span></a></li>
+          <li><a href="admin-dashboard.html#classes" class="sidebar-link"><span class="sidebar-icon">🏋️</span><span>Classes</span></a></li>
+          <li><a href="admin-plans.html" class="sidebar-link active"><span class="sidebar-icon">💳</span><span>Plans</span></a></li>
+          <li><a href="admin-dashboard.html#subscriptions" class="sidebar-link"><span class="sidebar-icon">🔄</span><span>Subscriptions</span></a></li>
+          <li><a href="admin-dashboard.html#messages" class="sidebar-link"><span class="sidebar-icon">✉️</span><span>Messages</span><span class="sidebar-badge badge-red">3</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../index.html" class="sidebar-link"><span class="sidebar-icon">🌐</span><span>View Site</span></a>
+        <a href="admin-login.html" class="sidebar-link sidebar-logout"><span class="sidebar-icon">🚪</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+
+    <main class="admin-main">
+
+      <div class="admin-topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <div class="topbar-title">
+          <h1>Plan Management</h1>
+          <p>Create and manage membership plans</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="admin-avatar">A</div>
+        </div>
+      </div>
+
+      <div class="admin-panels">
+        <section class="admin-panel active-panel">
+
+
+          <div class="panel-header">
+            <h2>Current Plans</h2>
+            <span class="panel-subtitle">3 active plans</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table" id="plans-table">
+              <thead>
+                <tr>
+                  <th scope="col">Plan Name</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Features</th>
+                  <th scope="col">Active Members</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="plans-table-body">
+                <tr>
+                  <td><span class="plan-tag bronze">Bronze</span></td>
+                  <td>2,500 DZD</td>
+                  <td>Monthly</td>
+                  <td>Gym access, 2 classes/mo, Locker</td>
+                  <td>1</td>
+                  <td class="actions-cell">
+                    <button type="button" class="btn-action btn-edit">Edit</button>
+                    <button type="button" class="btn-action btn-delete">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="plan-tag silver">Silver</span></td>
+                  <td>6,500 DZD</td>
+                  <td>Quarterly</td>
+                  <td>All Bronze + Unlimited classes, 1 PT/mo, Pool</td>
+                  <td>2</td>
+                  <td class="actions-cell">
+                    <button type="button" class="btn-action btn-edit">Edit</button>
+                    <button type="button" class="btn-action btn-delete">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="plan-tag gold">Gold</span></td>
+                  <td>22,000 DZD</td>
+                  <td>Annual</td>
+                  <td>All Silver + 4 PT/mo, Recovery, Nutrition</td>
+                  <td>2</td>
+                  <td class="actions-cell">
+                    <button type="button" class="btn-action btn-edit">Edit</button>
+                    <button type="button" class="btn-action btn-delete">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+
+          <div class="add-plan-section">
+            <div class="panel-header">
+              <h2>Add New Plan</h2>
+            </div>
+
+            <form class="gym-form admin-form" id="add-plan-form" action="#" method="post">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="plan-name-input">Plan Name <span class="required">*</span></label>
+                  <input type="text" id="plan-name-input" name="plan_name" placeholder="e.g. Platinum" required />
+                </div>
+                <div class="form-group">
+                  <label for="plan-price-input">Price (DZD) <span class="required">*</span></label>
+                  <input type="number" id="plan-price-input" name="plan_price" placeholder="e.g. 35000" min="0" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="plan-duration-input">Duration <span class="required">*</span></label>
+                  <select id="plan-duration-input" name="plan_duration">
+                    <option value="Monthly">Monthly</option>
+                    <option value="Quarterly">Quarterly</option>
+                    <option value="Semi-Annual">Semi-Annual</option>
+                    <option value="Annual">Annual</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="plan-color-input">Display Color</label>
+                  <select id="plan-color-input" name="plan_color">
+                    <option value="bronze">Bronze</option>
+                    <option value="silver">Silver</option>
+                    <option value="gold">Gold</option>
+                    <option value="purple">Purple (Custom)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="plan-description-input">Description</label>
+                <textarea id="plan-description-input" name="plan_description" rows="3"
+                  placeholder="Briefly describe this plan..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="plan-features-input">Features <span class="required">*</span></label>
+                <textarea id="plan-features-input" name="plan_features" rows="4"
+                  placeholder="One feature per line:&#10;Full gym access&#10;Unlimited classes&#10;Pool access"
+                  required></textarea>
+                <small class="form-hint">Enter one feature per line. They will appear as bullet points on the membership page.</small>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Add Plan</button>
+
+                <button type="button" class="btn btn-outline" id="reset-plan-form">Clear Form</button>
+              </div>
+
+            </form>
+          </div>
+
+        </section>
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <div class="modal-overlay" id="edit-plan-modal" style="display:none;">
+    <div class="modal modal-admin">
+      <div class="modal-header">
+        <h3>Edit Plan</h3>
+        <button class="modal-close" id="close-edit-plan">&times;</button>
+      </div>
+      <form class="gym-form" id="edit-plan-form">
+        <input type="hidden" id="edit-plan-row-index" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-plan-name">Plan Name <span class="required">*</span></label>
+            <input type="text" id="edit-plan-name" placeholder="e.g. Platinum" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-plan-price">Price (DZD) <span class="required">*</span></label>
+            <input type="number" id="edit-plan-price" placeholder="e.g. 35000" min="0" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-plan-duration">Duration <span class="required">*</span></label>
+            <select id="edit-plan-duration">
+              <option value="Monthly">Monthly</option>
+              <option value="Quarterly">Quarterly</option>
+              <option value="Semi-Annual">Semi-Annual</option>
+              <option value="Annual">Annual</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-plan-color">Display Color</label>
+            <select id="edit-plan-color">
+              <option value="bronze">Bronze</option>
+              <option value="silver">Silver</option>
+              <option value="gold">Gold</option>
+              <option value="purple">Purple (Custom)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-plan-features">Features <span class="required">*</span></label>
+          <textarea id="edit-plan-features" rows="4"
+            placeholder="One feature per line:&#10;Full gym access&#10;Unlimited classes" required></textarea>
+          <small class="form-hint">One feature per line.</small>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-outline" id="cancel-edit-plan">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+
+    document.getElementById('sidebar-toggle').addEventListener('click', function () {
+      document.getElementById('admin-sidebar').classList.toggle('sidebar-open');
+    });
+
+    document.getElementById('reset-plan-form').addEventListener('click', function () {
+      document.getElementById('add-plan-form').reset();
+    });
+
+    function openEditModal()  { document.getElementById('edit-plan-modal').style.display = 'flex'; }
+    function closeEditModal() { document.getElementById('edit-plan-modal').style.display = 'none'; }
+
+    document.getElementById('close-edit-plan').addEventListener('click', closeEditModal);
+    document.getElementById('cancel-edit-plan').addEventListener('click', closeEditModal);
+    document.getElementById('edit-plan-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeEditModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeEditModal();
+    });
+
+    document.getElementById('add-plan-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name     = document.getElementById('plan-name-input').value.trim();
+      var price    = document.getElementById('plan-price-input').value;
+      var duration = document.getElementById('plan-duration-input').value;
+      var color    = document.getElementById('plan-color-input').value;
+      var features = document.getElementById('plan-features-input').value;
+
+      var tbody = document.getElementById('plans-table-body');
+      var row   = document.createElement('tr');
+      row.innerHTML = buildRowHTML(name, price, duration, color, features, '0');
+      tbody.appendChild(row);
+      this.reset();
+    });
+
+    var editingRow = null;
+
+    document.getElementById('plans-table-body').addEventListener('click', function (e) {
+
+      if (e.target.classList.contains('btn-edit')) {
+        var row = e.target.closest('tr');
+        editingRow = row;
+
+        var cells     = row.querySelectorAll('td');
+        var nameText  = cells[0].querySelector('.plan-tag').textContent.trim();
+        var priceText = cells[1].textContent.replace(/[^0-9]/g, '');
+        var duration  = cells[2].textContent.trim();
+        var features  = cells[3].textContent.trim();
+        var colorClass = cells[0].querySelector('.plan-tag').className
+          .split(' ').find(function(c){ return c !== 'plan-tag'; }) || 'bronze';
+
+        document.getElementById('edit-plan-name').value     = nameText;
+        document.getElementById('edit-plan-price').value    = priceText;
+        document.getElementById('edit-plan-duration').value = duration;
+        document.getElementById('edit-plan-color').value    = colorClass;
+        document.getElementById('edit-plan-features').value = features;
+
+        openEditModal();
+      }
+
+      if (e.target.classList.contains('btn-delete')) {
+        if (confirm('Are you sure you want to delete this plan?')) {
+          e.target.closest('tr').remove();
+        }
+      }
+    });
+
+    document.getElementById('edit-plan-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!editingRow) return;
+
+      var name     = document.getElementById('edit-plan-name').value.trim();
+      var price    = document.getElementById('edit-plan-price').value;
+      var duration = document.getElementById('edit-plan-duration').value;
+      var color    = document.getElementById('edit-plan-color').value;
+      var features = document.getElementById('edit-plan-features').value;
+      var members  = editingRow.querySelectorAll('td')[4].textContent.trim();
+
+      editingRow.innerHTML = buildRowHTML(name, price, duration, color, features, members);
+      closeEditModal();
+      editingRow = null;
+    });
+
+    function buildRowHTML(name, price, duration, color, features, members) {
+      return `
+        <td><span class="plan-tag ${color}">${name}</span></td>
+        <td>${Number(price).toLocaleString()} DZD</td>
+        <td>${duration}</td>
+        <td>${features.split('\n').filter(Boolean).join(', ')}</td>
+        <td>${members}</td>
+        <td class="actions-cell">
+          <button type="button" class="btn-action btn-edit">Edit</button>
+          <button type="button" class="btn-action btn-delete">Delete</button>
+        </td>
+      `;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyoForge — Admin Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/js-ui.css" />
+</head>
+
+<body class="admin-body login-body">
+
+  <div class="login-page">
+    <a href="index.html" class="login-back-link">← Back to MyoForge</a>
+
+    <div class="login-card">
+
+      <div class="login-logo">
+        <h1>Myo<span class="accent">Forge</span></h1>
+        <p>Admin Portal</p>
+      </div>
+
+      <form class="login-form" id="login-form" action="#" method="post" novalidate>
+
+        <div class="login-error" id="login-error" style="display:none;">
+          <span>⚠️ Invalid username or password.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="admin-username">Username</label>
+          <input
+            type="text"
+            id="admin-username"
+            name="username"
+            placeholder="admin"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="admin-password"
+              name="password"
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+            />
+            <button type="button" class="password-toggle" id="password-toggle" aria-label="Toggle password visibility">
+              👁
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group checkbox-group login-remember">
+          <label class="checkbox-label" style="display: flex; align-items: center; gap: 8px; width: 100%;">
+            <input type="checkbox" id="remember-me" name="remember_me" style="flex-shrink: 0; width: auto;"/>
+            <span class="checkbox-custom"></span>
+            <span>Remember me for 7 days</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+      </form>
+
+      <p class="login-footer-note">
+        MyoForge Gym Management System &mdash; Restricted Access
+      </p>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    document.getElementById('password-toggle').addEventListener('click', function () {
+      const input = document.getElementById('admin-password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+      this.textContent = input.type === 'password' ? '👁' : '🙈';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-username').value;
+      const pass = document.getElementById('admin-password').value;
+      if (user === 'admin' && pass === 'admin123') {
+        window.location.href = 'admin-dashboard.html';
+      } else {
+        document.getElementById('login-error').style.display = 'flex';
+      }
+    });
+  </script>
+
+</body>
+</html>

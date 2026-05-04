@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyoForge — Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/js-ui.css" />
+</head>
+
+<body class="admin-body">
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+
+      <div class="sidebar-logo">
+        <h2>Myo<span class="accent">Forge</span></h2>
+        <span class="sidebar-role">Admin Panel</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="admin-dashboard.html" class="sidebar-link active">
+              <span class="sidebar-icon">📊</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-link" id="nav-members">
+              <span class="sidebar-icon">👥</span>
+              <span>Members</span>
+              <span class="sidebar-badge" id="members-badge">5</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-link" id="nav-classes">
+              <span class="sidebar-icon">🏋️</span>
+              <span>Classes</span>
+            </a>
+          </li>
+          <li>
+            <a href="admin-plans.html" class="sidebar-link">
+              <span class="sidebar-icon">💳</span>
+              <span>Plans</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-link" id="nav-subscriptions">
+              <span class="sidebar-icon">🔄</span>
+              <span>Subscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-link" id="nav-messages">
+              <span class="sidebar-icon">✉️</span>
+              <span>Messages</span>
+              <span class="sidebar-badge badge-red" id="messages-badge">3</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-link">
+          <span class="sidebar-icon">🌐</span>
+          <span>View Site</span>
+        </a>
+        <a href="admin-login.html" class="sidebar-link sidebar-logout">
+          <span class="sidebar-icon">🚪</span>
+          <span>Logout</span>
+        </a>
+      </div>
+
+    </aside>
+
+    <main class="admin-main" id="admin-main">
+
+      <div class="admin-topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <div class="topbar-title">
+          <h1>Dashboard</h1>
+          <p>Welcome back, Admin</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-date" id="topbar-date"></span>
+          <div class="admin-avatar">A</div>
+        </div>
+      </div>
+
+      <div class="stats-cards" id="stats-cards">
+
+        <div class="stat-card stat-card-purple">
+          <div class="stat-card-icon">👥</div>
+          <div class="stat-card-data">
+            <span class="stat-card-number" id="stat-total-members">5</span>
+            <span class="stat-card-label">Total Members</span>
+          </div>
+        </div>
+
+        <div class="stat-card stat-card-green">
+          <div class="stat-card-icon">✅</div>
+          <div class="stat-card-data">
+            <span class="stat-card-number" id="stat-active-subs">4</span>
+            <span class="stat-card-label">Active Subscriptions</span>
+          </div>
+        </div>
+
+        <div class="stat-card stat-card-blue">
+          <div class="stat-card-icon">🏋️</div>
+          <div class="stat-card-data">
+            <span class="stat-card-number" id="stat-classes">14</span>
+            <span class="stat-card-label">Classes This Week</span>
+          </div>
+        </div>
+
+        <div class="stat-card stat-card-gold">
+          <div class="stat-card-icon">💰</div>
+          <div class="stat-card-data">
+            <span class="stat-card-number" id="stat-revenue">49,500</span>
+            <span class="stat-card-label">Revenue (DZD) This Month</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="admin-panels">
+
+        <section class="admin-panel active-panel" id="panel-dashboard">
+          <div class="panel-header">
+            <h2>Recent Registrations</h2>
+            <span class="panel-subtitle">Last 5 new members</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table" id="recent-registrations-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Join Date</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-registrations-body">
+
+                <tr>
+                  <td>001</td>
+                  <td>Karim Messaoud</td>
+                  <td>karim@email.com</td>
+                  <td><span class="plan-tag gold">Gold</span></td>
+                  <td>2025-01-10</td>
+                  <td><span class="status-badge active">Active</span></td>
+                </tr>
+                <tr>
+                  <td>002</td>
+                  <td>Sara Benali</td>
+                  <td>sara@email.com</td>
+                  <td><span class="plan-tag silver">Silver</span></td>
+                  <td>2025-01-15</td>
+                  <td><span class="status-badge active">Active</span></td>
+                </tr>
+                <tr>
+                  <td>003</td>
+                  <td>Amine Ouali</td>
+                  <td>amine@email.com</td>
+                  <td><span class="plan-tag gold">Gold</span></td>
+                  <td>2025-01-18</td>
+                  <td><span class="status-badge active">Active</span></td>
+                </tr>
+                <tr>
+                  <td>004</td>
+                  <td>Nadia Ferhat</td>
+                  <td>nadia@email.com</td>
+                  <td><span class="plan-tag bronze">Bronze</span></td>
+                  <td>2025-01-22</td>
+                  <td><span class="status-badge active">Active</span></td>
+                </tr>
+                <tr>
+                  <td>005</td>
+                  <td>Bilal Tahir</td>
+                  <td>bilal@email.com</td>
+                  <td><span class="plan-tag silver">Silver</span></td>
+                  <td>2025-01-25</td>
+                  <td><span class="status-badge expired">Expired</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <section class="admin-panel" id="panel-members" style="display:none;">
+          <div class="panel-header">
+            <h2>Member Management</h2>
+            <button class="btn btn-primary btn-sm" id="add-member-btn">+ Add Member</button>
+          </div>
+
+          <div class="admin-filter-bar">
+            <input type="search" id="member-search" placeholder="Search by name or email..." class="admin-search" />
+            <select id="member-filter-plan" class="filter-select">
+              <option value="">All Plans</option>
+              <option value="Bronze">Bronze</option>
+              <option value="Silver">Silver</option>
+              <option value="Gold">Gold</option>
+            </select>
+            <span class="member-count">Total: <strong id="member-count-display">5</strong></span>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table" id="members-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Join Date</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="members-table-body">
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <section class="admin-panel" id="panel-classes" style="display:none;">
+          <div class="panel-header">
+            <h2>Class Schedule Manager</h2>
+            <button class="btn btn-primary btn-sm" id="add-class-btn">+ Add Class</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="admin-table" id="classes-admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Class Name</th>
+                  <th scope="col">Trainer</th>
+                  <th scope="col">Day</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Difficulty</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="classes-admin-body">
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="panel-messages" style="display:none;">
+          <div class="panel-header">
+            <h2>Contact Messages</h2>
+            <span class="panel-subtitle">Submitted via the contact form</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="admin-table" id="messages-table">
+              <thead>
+                <tr>
+                  <th scope="col">From</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="messages-table-body">
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+
+        <section class="admin-panel" id="panel-subscriptions" style="display:none;">
+          <div class="panel-header">
+            <h2>Subscriptions</h2>
+            <span class="panel-subtitle">All member subscription records</span>
+          </div>
+
+          <div class="admin-filter-bar">
+            <select id="sub-filter-status" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Expired">Expired</option>
+            </select>
+            <select id="sub-filter-plan" class="filter-select">
+              <option value="">All Plans</option>
+              <option value="Bronze">Bronze</option>
+              <option value="Silver">Silver</option>
+              <option value="Gold">Gold</option>
+            </select>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table" id="subscriptions-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Member</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Join Date</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subscriptions-body">
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <div class="modal-overlay" id="add-member-modal" style="display:none;">
+    <div class="modal modal-admin">
+      <div class="modal-header">
+        <h3>Add New Member</h3>
+        <button class="modal-close" id="close-add-member">&times;</button>
+      </div>
+      <form class="gym-form" id="add-member-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="new-name" placeholder="e.g. Karim Messaoud" required />
+          </div>
+          <div class="form-group">
+            <label for="new-email">Email <span class="required">*</span></label>
+            <input type="email" id="new-email" placeholder="email@example.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-phone">Phone</label>
+            <input type="tel" id="new-phone" placeholder="+213 555 000 000" />
+          </div>
+          <div class="form-group">
+            <label for="new-plan">Plan <span class="required">*</span></label>
+            <select id="new-plan">
+              <option value="Bronze">Bronze</option>
+              <option value="Silver" selected>Silver</option>
+              <option value="Gold">Gold</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-join-date">Join Date <span class="required">*</span></label>
+            <input type="date" id="new-join-date" required />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group-inline">
+              <label class="radio-inline-label">
+                <input type="radio" name="new-gender" value="Male" checked /> Male
+              </label>
+              <label class="radio-inline-label">
+                <input type="radio" name="new-gender" value="Female" /> Female
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Add Member</button>
+          <button type="button" class="btn btn-outline" id="cancel-add-member">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="edit-member-modal" style="display:none;">
+    <div class="modal modal-admin">
+      <div class="modal-header">
+        <h3>Edit Member</h3>
+        <button class="modal-close" id="close-edit-member">&times;</button>
+      </div>
+      <form class="gym-form" id="edit-member-form">
+        <input type="hidden" id="edit-member-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="edit-name" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-email">Email <span class="required">*</span></label>
+            <input type="email" id="edit-email" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-phone">Phone</label>
+            <input type="tel" id="edit-phone" />
+          </div>
+          <div class="form-group">
+            <label for="edit-plan">Plan <span class="required">*</span></label>
+            <select id="edit-plan">
+              <option value="Bronze">Bronze</option>
+              <option value="Silver">Silver</option>
+              <option value="Gold">Gold</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-join-date">Join Date</label>
+            <input type="date" id="edit-join-date" />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group-inline">
+              <label class="radio-inline-label">
+                <input type="radio" name="edit-gender" value="Male" id="edit-gender-male" /> Male
+              </label>
+              <label class="radio-inline-label">
+                <input type="radio" name="edit-gender" value="Female" id="edit-gender-female" /> Female
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-outline" id="cancel-edit-member">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="add-class-modal" style="display:none;">
+    <div class="modal modal-admin">
+      <div class="modal-header">
+        <h3>Add New Class</h3>
+        <button class="modal-close" id="close-add-class">&times;</button>
+      </div>
+      <form class="gym-form" id="add-class-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="class-name-input">Class Name <span class="required">*</span></label>
+            <input type="text" id="class-name-input" placeholder="e.g. Power Yoga" required />
+          </div>
+          <div class="form-group">
+            <label for="class-trainer-input">Trainer <span class="required">*</span></label>
+            <input type="text" id="class-trainer-input" placeholder="e.g. Lina Cherif" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="class-day-input">Day <span class="required">*</span></label>
+            <select id="class-day-input" required>
+              <option value="">Select day...</option>
+              <option value="Mon">Monday</option>
+              <option value="Tue">Tuesday</option>
+              <option value="Wed">Wednesday</option>
+              <option value="Thu">Thursday</option>
+              <option value="Fri">Friday</option>
+              <option value="Sat">Saturday</option>
+              <option value="Sun">Sunday</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="class-time-input">Start Time <span class="required">*</span></label>
+            <input type="time" id="class-time-input" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="class-duration-input">Duration (minutes) <span class="required">*</span></label>
+            <input type="number" id="class-duration-input" placeholder="e.g. 60" min="15" max="180" required />
+          </div>
+          <div class="form-group">
+            <label for="class-difficulty-input">Difficulty <span class="required">*</span></label>
+            <select id="class-difficulty-input" required>
+              <option value="">Select...</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Add Class</button>
+          <button type="button" class="btn btn-outline" id="cancel-add-class">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+
+    document.getElementById('topbar-date').textContent =
+      new Date().toLocaleDateString('en-GB', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+    document.getElementById('sidebar-toggle').addEventListener('click', function () {
+      var sidebar = document.getElementById('admin-sidebar');
+      var overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('sidebar-open');
+      if (overlay) overlay.classList.toggle('overlay-visible');
+    });
+
+    var sidebarOverlay = document.getElementById('sidebar-overlay');
+    if (sidebarOverlay) {
+      sidebarOverlay.addEventListener('click', function () {
+        document.getElementById('admin-sidebar').classList.remove('sidebar-open');
+        this.classList.remove('overlay-visible');
+      });
+    }
+
+    function showPanel(panelId, linkEl) {
+      document.querySelectorAll('.admin-panel').forEach(function(p) { p.style.display = 'none'; });
+      document.querySelectorAll('.sidebar-link').forEach(function(l) { l.classList.remove('active'); });
+      var panel = document.getElementById(panelId);
+      if (panel) panel.style.display = 'block';
+      if (linkEl) linkEl.classList.add('active');
+
+      document.getElementById('admin-sidebar').classList.remove('sidebar-open');
+      var overlay = document.getElementById('sidebar-overlay');
+      if (overlay) overlay.classList.remove('overlay-visible');
+    }
+
+    document.getElementById('nav-members').addEventListener('click', function (e) {
+      e.preventDefault(); showPanel('panel-members', this);
+    });
+    document.getElementById('nav-classes').addEventListener('click', function (e) {
+      e.preventDefault(); showPanel('panel-classes', this);
+    });
+    document.getElementById('nav-messages').addEventListener('click', function (e) {
+      e.preventDefault(); showPanel('panel-messages', this);
+    });
+
+    document.getElementById('nav-subscriptions').addEventListener('click', function (e) {
+      e.preventDefault();
+      showPanel('panel-subscriptions', this);
+      renderSubscriptions();
+    });
+
+    function openModal(id)  { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) overlay.style.display = 'none';
+      });
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay').forEach(function(o) { o.style.display = 'none'; });
+      }
+    });
+
+    document.getElementById('add-member-btn').addEventListener('click', function () { openModal('add-member-modal'); });
+    document.getElementById('close-add-member').addEventListener('click', function () { closeModal('add-member-modal'); });
+    document.getElementById('cancel-add-member').addEventListener('click', function () { closeModal('add-member-modal'); });
+
+    document.getElementById('close-edit-member').addEventListener('click', function () { closeModal('edit-member-modal'); });
+    document.getElementById('cancel-edit-member').addEventListener('click', function () { closeModal('edit-member-modal'); });
+
+    document.getElementById('close-add-class').addEventListener('click', function () { closeModal('add-class-modal'); });
+    document.getElementById('cancel-add-class').addEventListener('click', function () { closeModal('add-class-modal'); });
+
+    function renderSubscriptions() {
+      var members   = JSON.parse(localStorage.getItem('gym_members') || '[]');
+      var status    = document.getElementById('sub-filter-status').value;
+      var plan      = document.getElementById('sub-filter-plan').value;
+      var tbody     = document.getElementById('subscriptions-body');
+
+      var filtered = members.filter(function(m) {
+        var planMatch   = !plan   || m.plan   === plan;
+        var statusMatch = !status || m.status === status;
+        return planMatch && statusMatch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:2rem;">No subscriptions found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function(m, i) {
+        var statusClass = (m.status === 'Active') ? 'active' : 'expired';
+        var planClass   = m.plan ? m.plan.toLowerCase() : 'bronze';
+        return '<tr>' +
+          '<td>' + (i + 1) + '</td>' +
+          '<td>' + m.name + '</td>' +
+          '<td>' + m.email + '</td>' +
+          '<td><span class="plan-tag ' + planClass + '">' + (m.plan || '—') + '</span></td>' +
+          '<td>' + (m.joinDate || '—') + '</td>' +
+          '<td><span class="status-badge ' + statusClass + '">' + (m.status || 'Active') + '</span></td>' +
+          '<td>' +
+            '<button class="btn-action btn-edit" onclick="toggleSubStatus(' + m.id + ')">Toggle Status</button> ' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    window.toggleSubStatus = function(id) {
+      var members = JSON.parse(localStorage.getItem('gym_members') || '[]');
+      members = members.map(function(m) {
+        if (m.id === id) {
+          m.status = (m.status === 'Active') ? 'Expired' : 'Active';
+        }
+        return m;
+      });
+      localStorage.setItem('gym_members', JSON.stringify(members));
+      renderSubscriptions();
+    };
+
+    document.getElementById('sub-filter-status').addEventListener('change', renderSubscriptions);
+    document.getElementById('sub-filter-plan').addEventListener('change', renderSubscriptions);
+  </script>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

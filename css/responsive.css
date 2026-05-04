@@ -1,0 +1,280 @@
+@media (max-width: 1023px) {
+
+
+  .nav-cta { display: none; }
+
+
+  .facilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .plan-featured {
+    transform: none;
+  }
+  .plan-featured:hover {
+    transform: translateY(-5px);
+  }
+
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .about-split {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image {
+    height: 350px;
+  }
+
+  .about-image::after {
+    background: linear-gradient(to bottom, transparent 50%, var(--primary) 100%);
+  }
+
+  .about-content {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+
+
+  .page-hero {
+    background-attachment: scroll;
+  }
+
+
+  .trainers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .contact-layout {
+    grid-template-columns: 1fr 360px;
+    gap: var(--space-xl);
+  }
+
+
+  .work-with-us-content {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+
+  .form-row {
+    gap: var(--space-sm);
+  }
+
+}
+
+@media (max-width: 767px) {
+
+
+  .hamburger { display: flex; }
+  .nav-cta   { display: none; }
+
+
+  .navbar {
+    padding: 0 var(--space-md);
+  }
+
+  .nav-links {
+    position:        fixed;
+    top:             var(--navbar-height);
+    left:            0;
+    right:           0;
+    background:      rgba(10,10,15,0.98);
+    backdrop-filter: blur(14px);
+    flex-direction:  column;
+    align-items:     center;
+    gap:             0;
+    max-height:      0;
+    overflow:        hidden;
+    transition:      max-height 0.4s ease, padding 0.3s ease;
+    border-bottom:   1px solid var(--border);
+    z-index:         999;
+  }
+
+  .nav-links.nav-open {
+    max-height: 420px;
+    padding:    var(--space-sm) 0;
+  }
+
+  .nav-link {
+    padding:       14px 0;
+    width:         100%;
+    text-align:    center;
+    font-size:     1rem;
+    border-bottom: none;
+  }
+
+
+  body {
+    overflow-x: hidden;
+  }
+
+
+
+  .hero,
+  .cta-bg {
+    background-attachment: scroll;
+  }
+
+
+  .page-hero {
+    background-attachment: scroll;
+    height: 320px;
+  }
+
+  .hero-title { line-height: 1; }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items:    center;
+  }
+
+  .hero-buttons .btn {
+    width:     100%;
+    max-width: 300px;
+  }
+
+
+  .stat-divider { display: none; }
+
+  .stats-bar .container {
+    display:               grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:                   var(--space-md);
+  }
+
+
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .about-image   { height: 280px; }
+  .about-content { padding: var(--space-xl) var(--space-md); }
+
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .section-header {
+    margin-bottom: var(--space-lg);
+  }
+  .section-header h2 { font-size: 2rem; }
+
+
+  .plans-grid {
+    max-width: 100%;
+  }
+
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap:                   var(--space-lg);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align:     center;
+  }
+
+
+  .facilities,
+  .plans-preview,
+  .testimonials,
+  .cta-banner,
+  .page-main {
+    padding: var(--space-xl) 0;
+  }
+
+
+  .filter-bar {
+    flex-direction: column;
+    align-items:    stretch;
+    padding:        var(--space-md);
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: unset;
+  }
+
+
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+
+  .trainers-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+
+  .btn-large {
+    padding:   14px 28px;
+    font-size: 1rem;
+  }
+
+
+  .work-with-us {
+    grid-template-columns: 1fr;
+  }
+
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+
+  .hero-title {
+    font-size: clamp(3.5rem, 18vw, 5rem);
+  }
+
+
+  .stats-bar .container {
+    grid-template-columns: 1fr;
+  }
+
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+
+  .plan-card {
+    padding: var(--space-md);
+  }
+
+}

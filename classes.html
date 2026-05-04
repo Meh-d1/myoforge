@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyoForge — Classes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/js-ui.css" />
+</head>
+
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">Myo<span class="logo-accent">Forge</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html"      class="nav-link">Home</a></li>
+        <li><a href="classes.html"    class="nav-link active">Classes</a></li>
+        <li><a href="membership.html" class="nav-link">Membership</a></li>
+        <li><a href="trainers.html"   class="nav-link">Trainers</a></li>
+        <li><a href="contact.html"    class="nav-link">Contact</a></li>
+      </ul>
+      <a href="membership.html" class="btn btn-primary nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+
+  <section class="page-hero"
+    style="background-image: url('images/classes-hero.jpg');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="hero-eyebrow">Train Harder</p>
+      <h1>Our <span class="accent">Classes</span></h1>
+      <p>Expert-led sessions for every level — beginner to elite.</p>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container">
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="filter-trainer">Trainer</label>
+          <select id="filter-trainer" class="filter-select">
+            <option value="">All Trainers</option>
+            <option>Youcef Hamidi</option>
+            <option>Amira Khelil</option>
+            <option>Riad Benmansour</option>
+            <option>Lina Cherif</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Day</label>
+          <div class="filter-buttons" id="filter-day">
+            <button class="filter-btn active" data-day="">All</button>
+            <button class="filter-btn" data-day="Mon">Mon</button>
+            <button class="filter-btn" data-day="Tue">Tue</button>
+            <button class="filter-btn" data-day="Wed">Wed</button>
+            <button class="filter-btn" data-day="Thu">Thu</button>
+            <button class="filter-btn" data-day="Fri">Fri</button>
+            <button class="filter-btn" data-day="Sat">Sat</button>
+            <button class="filter-btn" data-day="Sun">Sun</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Difficulty</label>
+          <div class="filter-buttons" id="filter-diff">
+            <button class="filter-btn active" data-diff="">All</button>
+            <button class="filter-btn" data-diff="Beginner">Beginner</button>
+            <button class="filter-btn" data-diff="Intermediate">Intermediate</button>
+            <button class="filter-btn" data-diff="Advanced">Advanced</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="classes-table" id="classes-table">
+
+          <caption>Weekly Class Schedule — MyoForge Gym</caption>
+
+          <thead>
+            <tr>
+              <th scope="col" class="sortable" data-col="name">Class Name <span class="sort-icon">↕</span></th>
+              <th scope="col">Trainer</th>
+              <th scope="col">Day</th>
+              <th scope="col" class="sortable" data-col="time">Time <span class="sort-icon">↕</span></th>
+              <th scope="col" class="sortable" data-col="duration">Duration <span class="sort-icon">↕</span></th>
+              <th scope="col">Difficulty</th>
+              <th scope="col">Details</th>
+            </tr>
+          </thead>
+
+          <tbody id="classes-tbody">
+            <tr>
+              <td>Power Lifting</td>
+              <td>Youcef Hamidi</td>
+              <td>Mon</td>
+              <td>07:00</td>
+              <td>60 min</td>
+              <td><span class="badge badge-advanced">Advanced</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Morning Yoga</td>
+              <td>Lina Cherif</td>
+              <td>Mon</td>
+              <td>09:00</td>
+              <td>50 min</td>
+              <td><span class="badge badge-beginner">Beginner</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>HIIT Blast</td>
+              <td>Amira Khelil</td>
+              <td>Tue</td>
+              <td>18:00</td>
+              <td>45 min</td>
+              <td><span class="badge badge-intermediate">Intermediate</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Boxing Fundamentals</td>
+              <td>Riad Benmansour</td>
+              <td>Tue</td>
+              <td>19:00</td>
+              <td>60 min</td>
+              <td><span class="badge badge-beginner">Beginner</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Strength & Conditioning</td>
+              <td>Youcef Hamidi</td>
+              <td>Wed</td>
+              <td>07:30</td>
+              <td>75 min</td>
+              <td><span class="badge badge-advanced">Advanced</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Pilates Core</td>
+              <td>Lina Cherif</td>
+              <td>Wed</td>
+              <td>10:00</td>
+              <td>50 min</td>
+              <td><span class="badge badge-intermediate">Intermediate</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Spin Cycle</td>
+              <td>Amira Khelil</td>
+              <td>Thu</td>
+              <td>06:30</td>
+              <td>45 min</td>
+              <td><span class="badge badge-intermediate">Intermediate</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>MMA Conditioning</td>
+              <td>Riad Benmansour</td>
+              <td>Thu</td>
+              <td>20:00</td>
+              <td>90 min</td>
+              <td><span class="badge badge-advanced">Advanced</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Aqua Aerobics</td>
+              <td>Lina Cherif</td>
+              <td>Fri</td>
+              <td>11:00</td>
+              <td>45 min</td>
+              <td><span class="badge badge-beginner">Beginner</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Full Body Burn</td>
+              <td>Amira Khelil</td>
+              <td>Fri</td>
+              <td>17:30</td>
+              <td>60 min</td>
+              <td><span class="badge badge-intermediate">Intermediate</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Olympic Lifting</td>
+              <td>Youcef Hamidi</td>
+              <td>Sat</td>
+              <td>09:00</td>
+              <td>90 min</td>
+              <td><span class="badge badge-advanced">Advanced</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Weekend Warriors</td>
+              <td>Riad Benmansour</td>
+              <td>Sat</td>
+              <td>11:00</td>
+              <td>60 min</td>
+              <td><span class="badge badge-beginner">Beginner</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>Restorative Yoga</td>
+              <td>Lina Cherif</td>
+              <td>Sun</td>
+              <td>10:00</td>
+              <td>60 min</td>
+              <td><span class="badge badge-beginner">Beginner</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+            <tr>
+              <td>CrossFit Open</td>
+              <td>Amira Khelil</td>
+              <td>Sun</td>
+              <td>16:00</td>
+              <td>75 min</td>
+              <td><span class="badge badge-advanced">Advanced</span></td>
+              <td><a href="#" class="table-link">View →</a></td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+      </p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <h3 class="footer-logo">Myo<span class="accent">Forge</span></h3>
+          <p>Come in raw, leave refined.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Instagram">ig</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Opening Hours</h4>
+          <dl class="opening-hours">
+            <dt>Saturday – Thursday</dt><dd>6:00 AM – 11:00 PM</dd>
+            <dt>Friday</dt><dd>2:00 PM – 10:00 PM</dd>
+          </dl>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <address class="footer-address">
+            <p>📍 Avenue Aouati Mustafa<br />Constantine, Algeria</p>
+            <p>📞 <a href="tel:+213542772124">+213 542 772 124</a></p>
+            <p>✉️ <a href="mailto:contact@myoforge.dz">contact@myoforge.dz</a></p>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MyoForge Gym. All rights reserved.</p>
+        <p>Built by <span class="accent">Team MyoForge</span> — Constantine 2 University</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', function () {
+      navLinks.classList.toggle('nav-open');
+      hamburger.classList.toggle('is-active');
+    });
+    window.addEventListener('scroll', function () {
+      document.querySelector('.site-header').classList.toggle('scrolled', window.scrollY > 60);
+    });
+  </script>
+
+  <script src="js/classes.js"></script>
+</body>
+</html>
