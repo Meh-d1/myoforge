@@ -191,36 +191,6 @@ No npm. No build step. No dependencies.
 
 ---
 
-## 🗺️ Roadmap / Potential Improvements
-
-- [ ] Connect to a real backend (Node.js / Django / Firebase) to replace `localStorage`
-- [ ] Implement proper JWT-based admin authentication
-- [ ] Add a booking/reservation flow for classes
-- [ ] Send actual contact form emails via a service like EmailJS or Resend
-- [ ] Add dark/light mode toggle
-- [ ] Internationalization (Arabic / French) for the Algerian market
-- [ ] Progressive Web App (PWA) support for offline access
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss what you'd like to change.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes (`git commit -m 'Add some feature'`)
-4. Push to the branch (`git push origin feature/your-feature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
 <p align="center">
   Built with 💪 for MyoForge — <em>Forge Your Strength</em> · Constantine, Algeria
 </p>
